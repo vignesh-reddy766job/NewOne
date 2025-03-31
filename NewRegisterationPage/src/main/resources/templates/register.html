@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<script>
+	function showAlertAndProceed(event) {
+		event.preventDefault(); // Prevents immediate form submission
+		alert("Are you sure you want to proceed?");
+		document.getElementById("myform").submit(); // Submits the form after alert
+	}
+</script>
+</head>
+<body>
+	<div class="container-fuild">
+		<div class="row">
+			<div class="col-lg-4">
+				<p></p>
+				<br></br>
+				<form method="get" action="student-details">
+					<button type="submit" class="btn btn-success">Students</button>
+				</form>
+				<p></p>
+				<form method="get" action="addstudent">
+					<button type="submit" class="btn btn-success">Add Result</button>
+				</form>
+				<p></p>
+				<form method="get" action="allstudent-deatils">
+					<button type="submit" class="btn btn-success">Show Result</button>
+				</form>
+			</div>
+			<div class="col-lg-4">
+				<p>NEW STUDENT</p>
+				<p></p>
+				<form>
+					<label>Select Example :</label> <select name="example">
+						<option th:each="example :${example}" th:text="${example}"></option>
+					</select>
+					<button type="submit">Search</button>
+				</form>
+			</div>
+
+
+			<div class="container">
+
+				<div class="col-lg-3"></div>
+				<form id="myform" th:action="@{/registration}" th:object="${student}"
+					method="post">
+					<div class="col-lg-6">
+						<div class="row">
+							<div class="col-lg-6 controls">
+								<input class="form-control" type="text" th:field="*{firstname}"
+									id="firstname" placeholder="FIRSTNAME">
+							</div>
+						</div>
+						<p></p>
+						<div class="row">
+							<div class="col-lg-6 controls">
+								<input class="form-control" type="text" th:field="*{lastname}"
+									id="lastname" placeholder="LASTNAME*">
+							</div>
+						</div>
+						<p></p>
+						<div class="row">
+							<div class="col-lg-6 controls">
+								<input class="form-control" type="text" th:field="*{emailid}"
+									id="emailid" placeholder="EMAILID*">
+							</div>
+						</div>
+						<p></p>
+						<div class="row">
+							<div class="col-lg-6 controls">
+								<input class="form-control" type="text" th:field="*{village}"
+									id="village" placeholder="VILLAGE">
+							</div>
+						</div>
+						<p></p>
+						<div class="row">
+							<div class="col-lg-6">
+								<input class="form-control" type="text" th:field="*{state}"
+									id="state" placeholder="STATE">
+							</div>
+						</div>
+						<p></p>
+						<div class="row">
+							<div class="col-lg-6">
+								<input class="form-control" type="text" th:field="*{mobile}"
+									id="mobile" placeholder="MOBILE*">
+							</div>
+						</div>
+						<p></p>
+						<div class="row">
+							<div class="col-lg-6">
+								<input class="form-control" type="text" th:field="*{course}"
+									id="course" placeholder="COURSE*">
+							</div>
+						</div>
+						<p></p>
+						<div class="row">
+							<div class="col-lg-6">
+								<input class="form-control" type="date" id="joindate"
+									th:field="*{joinDate}" placeholder="JOIN DATE*">
+							</div>
+						</div>
+					</div>
+					<p></p>
+					<button class="btn btn-success" type="submit"
+						onclick="showAlertAndProceed(event)">SUBMIT</button>
+					<div th:if="${message}">
+						<p th:text="${message}" style="color: green"></p>
+					</div>
+				</form>
+				<p></p>
+
+			</div>
+
+		</div>
+	</div>
+
+</body>
+</html>
